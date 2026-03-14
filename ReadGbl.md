@@ -37,15 +37,6 @@ map_for_nav2 读取静态pgm 发布/map 作为静态地图
 
 剩下的具体由navigation的launch实现
 
+ros2 topic pub /patrol_state std_msgs/msg/String "{data: Go_buff}"
 
 
-
-
-
-2.27汇报
-加入了serial_node 订阅/cmd_vel 发送串口
-param_nav2_test 采用四轮舵轮控制模型 加入更改velocity_smoother的配置 现在cmd_vel有vy
-
-有时候TF会有问题 导致导航失败
-实际调车优化参数
-雷倒倒置参数？？

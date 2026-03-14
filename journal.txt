@@ -1,0 +1,50 @@
+修改日志：
+2.24
+Ovo solved
+bug： 只有angular
+solve： 修改nav2_param中的controller_server 修改为ros_humble_main工程的
+
+! unsolved !
+bug: local cost map 只发布一次
+
+2.25
+local cost map 可能是tf时间戳的问题
+但实际情况是 我每一次一动 就又出来了
+solved：并非有bug 而是local_costmap 独特的发布机制 类似于刷新的机制 一直固有的就不发布
+always_send_full_costmap: True 这样就会一直发布了 比较好看
+
+summary：
+大致明白了流程 大致实现了基本功能
+future_task 通信 以及 调参 以及能否优化contrller_server
+
+2.27汇报
+加入了serial_node 订阅/cmd_vel 发送串口
+param_nav2_test 采用四轮舵轮控制模型 加入更改velocity_smoother的配置 现在cmd_vel有vy
+
+有时候TF会有问题 导致导航失败
+实际调车优化参数
+雷倒倒置参数？？
+
+3.2:
+将代码成功移植到new 小电脑上 基础测试通过
+现象： 对于复杂的实验室地型 在rviz中发布错误的2Destimate是有可能会导致 ICP重定位发生错误
+但重定位错误只会影响map->camera_init (map->odom) 并不会影响规划
+
+3.3:
+已经在fishros中完成了节点发布 init_pose 和 goal 并完成巡航
+尝试将其移植到本工程
+
+# rclpy.spin(patrol) # 此处要spin 否则不开导航的情况下 会陷入init_robot_pose() 中 无法获取参数
+
+# # 多发几次 防止relocalizattion节点订阅不到 
+# for i in range(6):
+#     patrol.init_robot_pose()   导航就绪后发送无效 所以选择手动发送
+
+3.4
+已经移植了patrol_node 可实现开始时发布initialpose 和发布 航点
+列出了未来的框架
+serial_node 要加入接收和pub-- flag -->patrol_node 
+
+3.5
+框架已经完成 具体需要测试
+问题：进入GotoPose好像会阻塞 一直在导航 无法得知切换是否正常

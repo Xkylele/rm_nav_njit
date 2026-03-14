@@ -15,7 +15,7 @@ def generate_launch_description():
     livox_driver_pkg_dir = get_package_share_directory("livox_ros_driver2")
 
     # Map file paths (centralized here)
-    pcd_file_path = os.path.join(nav_pkg_share, "pcds", "test.pcd")      # PCD for relocalization
+    pcd_file_path = os.path.join(nav_pkg_share, "pcds", "RMUL2026.pcd")      # PCD for relocalization
     map_yaml_file = os.path.join(nav_pkg_share, "maps", "test.yaml")     # YAML + PGM for Nav2
     nav2_params_file = os.path.join(nav_pkg_share, "params", "nav2_params_test.yaml")
     rviz_config_path = os.path.join(nav_pkg_share, "rviz", "nav2.rviz")
@@ -117,30 +117,6 @@ def generate_launch_description():
                     }
                 ],
             ),
-            # # 1. Serial CAN bridge node (connects ROS ↔ serial port)
-            # Node(
-            #     package="can_serial_pkg",          # Replace with your actual package name
-            #     executable="can_serial_node",
-            #     name="serial_can_node",
-            #     output="screen",
-            #     parameters=[
-            #         {
-            #             "serial_port": "/dev/ttyACM0",   # Adjust if needed
-            #             "baud_rate": 115200,
-            #             "can_downward_topic": "/msg_to_can",
-            #             "can_upward_topic": "/msg_from_can",
-            #         }
-            #     ],
-            # ),
-
-            # # 2. Middle coding node: /cmd_vel → encoded CAN frame → /msg_to_can
-            # Node(
-            #     package="can_serial_pkg",          # Same package as above
-            #     executable="middle_coding_node",
-            #     name="middle_coding_node",
-            #     output="screen",
-            #     # No parameters needed — topics are hardcoded in the node
-            # ),
             # === RViz ===
             Node(
                 package="rviz2",

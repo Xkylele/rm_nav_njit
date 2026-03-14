@@ -8,10 +8,10 @@ def generate_launch_description():
             executable='serial_twist_publisher',
             name='serial_twist_publisher',
             parameters=[
-                {'port': '/dev/ttyUSB0'},
+                {'port': '/dev/ttyCH341USB1'},
                 {'baudrate': 115200},
-                {'linear_scale': 5000.0},     
-                {'angular_scale': 500.0},   
+                {'linear_scale': 1000.0},     
+                {'angular_scale': 1000.0},   
             ],
             output='screen'
         )

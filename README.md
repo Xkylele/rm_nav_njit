@@ -26,7 +26,7 @@
 3. 启动slam`ros2 launch fast_lio slam.launch.py`
 4. 控制 雷达/机器人 移动建图，完成后打开 rqt , 在菜单栏中选择 servive/service_caller ，call 一下 /save_map 即可
 5. 把保存在工作空间目录下的 test.pcd 移动到 r2n_bringup_pkg/pcds 目录下
-// 使用env python运行 python3 ./src/slam_pkgs/map_trans_pkg/scripts/pcd2pgm_simplify.py
+// 使用env python运行 python3 ./src/slam_pkgs/map_trans_pkg/scripts/pcd2pgm_simplify.py 修改pcd名字
 6. 运行 map_trans_pkg/scripts/pcd2pgm_simplify.py
 
 ### 运行规划

@@ -117,6 +117,7 @@ import serial
 import struct
 from rclpy.node import Node
 from geometry_msgs.msg import Twist
+from std_msgs.msg import String
 
 
 
@@ -125,7 +126,7 @@ class CmdVelSubscriber(Node):
         super().__init__('cmd_vel_subscriber')
 
         # 参数配置
-        self.declare_parameter('port', '/dev/ttyUSB0')
+        self.declare_parameter('port', '/dev/ttyCH341USB1')
         self.declare_parameter('baudrate', 115200)
         self.declare_parameter('linear_scale', 1000.0)  
         self.declare_parameter('angular_scale', 1000.0)  
@@ -137,7 +138,7 @@ class CmdVelSubscriber(Node):
         
                 # 初始化串口
         try:
-            self.ser = serial.Serial(port, baudrate, timeout=1)
+            self.ser = serial.Serial(port, baudrate, timeout=0)
             self.get_logger().info(f'串口 {port} 已打开，波特率 {baudrate}')
         except Exception as e:
             self.get_logger().error(f'无法打开串口: {e}')
@@ -151,6 +152,29 @@ class CmdVelSubscriber(Node):
             10               # QoS profile depth
         )
         self.get_logger().info("正在监听 /cmd_vel 话题...")
+
+        self.publisher_ = self.create_publisher(
+            String,
+            'patrol_state',
+            10
+        )
+        self.timer_ = self.create_timer(0.01, self.timer_callback)
+
+    def timer_callback(self):
+        # 如果缓存区 有数据
+        if self.ser.in_waiting > 0:
+            data = self.ser.read(1)
+            value = data[0]
+            self.get_logger().info(f"接收到：{value}")
+
+            if value == 0x01:
+                msg = String()
+                msg.data = "Go_buff"
+                self.publisher_.publish(msg)
+            elif value == 0x02:
+                msg = String()
+                msg.data = "Go_home"
+                self.publisher_.publish(msg)
 
     def listener_callback(self, msg):
         # # 提取线速度和角速度
@@ -191,13 +215,13 @@ class CmdVelSubscriber(Node):
         # self.get_logger().debug(f'发送数据包: {packet.hex()}')
         try:
             self.ser.write(packet)
-            self.get_logger().debug(f'发送数据包: {packet.hex()}')
+            self.get_logger().info(f'发送数据包: {packet.hex()}')
         except Exception as e:
             self.get_logger().error(f'串口写入失败: {e}')
 
 
         # 打印出来
-        self.get_logger().info(f'接收到速度指令: 线速度 x={vx:.2f}, y={vy:.2f} 角速度 z={wz:.2f}')
+        # self.get_logger().info(f'接收到速度指令: 线速度 x={vx:.2f}, y={vy:.2f} 角速度 z={wz:.2f}')
 
 
 def main(args=None):
